@@ -1,6 +1,6 @@
 {
   "name": "@jupyter-ai/climateclaw",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "ClimateClaw package for Jupyter AI Python. Not published on NPM.",
   "private": true,
   "homepage": "https://github.com/freva-org/dkrz-jupyter-ai",

@@ -2,11 +2,32 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.1.5
+
+([Full Changelog](https://github.com/freva-org/dkrz-jupyter-ai/compare/v0.1.4...944eb5ba41336aebfb05a063ec0ca3bd0a6e32c7))
+
+### Enhancements made
+
+- CI: let freva-bot with its TOKENs publish the packages [#12](https://github.com/freva-org/dkrz-jupyter-ai/pull/12) ([@tropicrainforest](https://github.com/tropicrainforest))
+
+### Other merged PRs
+
+- Fix `/login` failing with 405: point ClimateClaw default host to gems.dkrz.de [#10](https://github.com/freva-org/dkrz-jupyter-ai/pull/10) ([@gekinci](https://github.com/gekinci), [@tropicrainforest](https://github.com/tropicrainforest))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/freva-org/dkrz-jupyter-ai/graphs/contributors?from=2026-09-24&to=2026-12-07&type=c))
+
+@gekinci ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Agekinci+updated%3A2026-09-24..2026-12-07&type=Issues)) | @tropicrainforest ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Atropicrainforest+updated%3A2026-09-24..2026-12-07&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.1.4
 
 No merged PRs
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.1.3
 
