@@ -18,7 +18,7 @@ from ._types import BasePrompt, Message
 nest_asyncio.apply()
 
 default_user = os.environ["USER"] if "USER" in os.environ.keys() else "test-user"
-default_host = "https://nextgems.dkrz.de"
+default_host = "https://gems.dkrz.de"
 
 logger = logging.getLogger(__name__)
 

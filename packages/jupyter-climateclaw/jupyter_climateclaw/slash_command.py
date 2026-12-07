@@ -5,7 +5,7 @@ from jupyter_ai.models import HumanChatMessage
 from langchain_core.utils import get_from_env
 from py_oidc_auth_client import DeviceFlow, TokenStore, Token
 
-fallback_host = "https://nextgems.dkrz.de/"
+fallback_host = "https://gems.dkrz.de"
 logger = logging.getLogger(__name__)
 
 class LoginSlashCommand(BaseChatHandler):
@@ -25,6 +25,9 @@ class LoginSlashCommand(BaseChatHandler):
         self.host = fallback_host
         if lm_provider_params:
             self.host = lm_provider_params.get("host", fallback_host)
+        # strip trailing slashes so the URL has no "//" and the token is stored
+        # under the same host key the ClimateClaw client looks up
+        self.host = self.host.rstrip("/")
         auth_url = f"{self.host}/api/freva-nextgen"
         self.device_flow = DeviceFlow(host=auth_url, interactive=False, timeout=120)
         token_store_path = get_from_env(
