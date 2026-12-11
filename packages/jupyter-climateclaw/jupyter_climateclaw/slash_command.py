@@ -3,9 +3,10 @@ import logging
 from jupyter_ai.chat_handlers.base import BaseChatHandler, SlashCommandRoutingType
 from jupyter_ai.models import HumanChatMessage
 from langchain_core.utils import get_from_env
-from py_oidc_auth_client import DeviceFlow, TokenStore, Token
+from py_oidc_auth_client import AuthIdentity, Config, Grant, DeviceFlow, TokenStore, Token
 
-fallback_host = "https://gems.dkrz.de"
+from ._utils import _parse_host
+
 logger = logging.getLogger(__name__)
 
 class LoginSlashCommand(BaseChatHandler):
@@ -21,35 +22,38 @@ class LoginSlashCommand(BaseChatHandler):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        lm_provider_params = self.config_manager.lm_provider_params
-        self.host = fallback_host
-        if lm_provider_params:
-            self.host = lm_provider_params.get("host", fallback_host)
-        # strip trailing slashes so the URL has no "//" and the token is stored
-        # under the same host key the ClimateClaw client looks up
-        self.host = self.host.rstrip("/")
-        auth_url = f"{self.host}/api/freva-nextgen"
-        self.device_flow = DeviceFlow(host=auth_url, interactive=False, timeout=120)
+
+    async def process_message(self, message: HumanChatMessage):
+        lm_provider_params = self.config_manager.lm_provider_params or {}
+        base_url = _parse_host(lm_provider_params.get("climateclaw_base_url", "https://gems.dkrz.de"))
+        auth_url = f"{base_url}/api/freva-nextgen"
+        auth_config = Config(
+            host=auth_url,
+            app_name = "climateclaw-client",
+            scopes=("openid",),
+        )
+        device_flow = DeviceFlow(config=auth_config, interactive=False, timeout=120)
+        auth_identity = AuthIdentity(
+                    host=base_url, backend="oidc", grant=Grant.DEVICE_CODE, scopes=("openid",)
+                )
         token_store_path = get_from_env(
             key="freva_token_file",
             env_key="FREVA_TOKEN_FILE",
             default="",
         )
-        self.freva_token_store = TokenStore(
+        freva_token_store = TokenStore(
                                     path=token_store_path,
                                     app_name="climateclaw-client"
         )
-
-    async def process_message(self, message: HumanChatMessage):
-        code = await self.device_flow.get_device_code()
+        code = await device_flow.get_device_code()
         uri = code["uri"]
         self.reply(response=f"Click [here]({uri}) to log in.", human_msg=message)
         with self.pending("Waiting for login to complete", message) as pending_message:
             try:
-                token: Token = await self.device_flow.poll(
+                token: Token = await device_flow.poll(
                     device_code=code["device_code"], interval=code["interval"]
                 )
-                self.freva_token_store.put(host=self.host, token=token)
+                freva_token_store.put(identity=auth_identity, token = token)
                 response = "Login successful! You can now use the ClimateClaw provider."
 
             except Exception as e:
