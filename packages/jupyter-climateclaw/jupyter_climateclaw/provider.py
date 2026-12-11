@@ -1,7 +1,7 @@
 from typing import ClassVar, Dict, List
 
 from jupyter_ai_magics import BaseProvider, Persona
-from jupyter_ai_magics.base_provider import CHAT_SYSTEM_PROMPT, HUMAN_MESSAGE_TEMPLATE
+from jupyter_ai_magics.base_provider import Field, TextField, CHAT_SYSTEM_PROMPT, HUMAN_MESSAGE_TEMPLATE
 from langchain.prompts import (
     ChatPromptTemplate,
     HumanMessagePromptTemplate,
@@ -21,7 +21,7 @@ CLIMATECLAW_AVATAR_ROUTE = "api/ai/static/climateclaw_avatar.svg"
 ClimateClawPersona = Persona(name="ClimateClaw", avatar_route=CLIMATECLAW_AVATAR_ROUTE)
 
 # option to force default model
-force_default = True
+force_default = False
 
 
 class ClimateClawProvider(BaseProvider, ClimateClaw):
@@ -47,6 +47,10 @@ class ClimateClawProvider(BaseProvider, ClimateClaw):
     manages_history: ClassVar[bool] = False
     """Whether this provider manages its own conversation history upstream. """
 
+    fields: ClassVar[List[Field]] = [
+        TextField(key="climateclaw_base_url", label="(Optional) ClimmateClaw Base URL", format="text"),
+    ]
+
     persona: ClassVar[Persona] = ClimateClawPersona
     """The **persona** of this provider."""
 
@@ -57,15 +61,21 @@ class ClimateClawProvider(BaseProvider, ClimateClaw):
     provider is selected.
     """
 
-    pypi_package_deps: ClassVar[List[str]] = []
-    """List of PyPi package dependencies."""
-
     custom_prompt_templates: Dict[str, str] = {
         "code": "{prompt}\n\nProduce output as source code only, "
         "with no text or explanation before or after it. "
         "Strictly under no circumstances execute the code."
         "Repeat, do NOT execute or run the code."
     }
+
+    def __init__(self,  **kwargs):
+        base_url = kwargs.pop(
+            "climateclaw_base_url", "https://gems.dkrz.de"
+        )
+        super().__init__(
+            base_url=base_url,
+            **kwargs,
+        )
 
     @property
     def allows_concurrency(self):
