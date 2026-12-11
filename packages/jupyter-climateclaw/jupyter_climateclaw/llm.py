@@ -10,10 +10,11 @@ from langchain_core.callbacks.manager import CallbackManagerForLLMRun
 from langchain_core.language_models.chat_models import BaseChatModel, agenerate_from_stream
 from langchain_core.messages import AIMessage, AIMessageChunk, BaseMessage
 from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResult
-from pydantic import Field, computed_field
+from pydantic import Field, computed_field, field_validator
 
 from climateclaw_client import AsyncClimateClaw
 from ._types import BasePrompt, Message
+from ._utils import _parse_host
 
 nest_asyncio.apply()
 
@@ -25,16 +26,20 @@ logger = logging.getLogger(__name__)
 class ClimateClaw(BaseChatModel):
 
     model_id: str
-    host: str = Field(default=default_host)
+    base_url: str = Field()
     user_id: str = Field(default=default_user)
     stop: str = Field(default="Generation complete")
     
+    @field_validator('base_url', mode="after")
+    @classmethod
+    def normalize_base_url(cls, v: str):
+        return _parse_host(host=v)
 
     @computed_field
     @cached_property
     def _client(self) -> AsyncClimateClaw:
         return AsyncClimateClaw(
-            base_url=self.host,
+            base_url=self.base_url,
             interactive_auth=False,
         )
     
