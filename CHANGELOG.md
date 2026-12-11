@@ -2,6 +2,16 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.2.0
+
+- Introduces UI field for user to configure base URL of `climateclaw` provider (defaults to `gems.dkrz.de`)
+- Upates `/login` command to use `AuthIdentity` based token store indexing
+- Reduce `models` for `climateclaw` provider to those typically available right now
+
+**Full Changelog**: https://github.com/freva-org/dkrz-jupyter-ai/compare/v0.1.5...v0.2.0
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.1.5
 
 ([Full Changelog](https://github.com/freva-org/dkrz-jupyter-ai/compare/v0.1.4...944eb5ba41336aebfb05a063ec0ca3bd0a6e32c7))
@@ -22,8 +32,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/freva-org/dkrz-jupyter-ai/graphs/contributors?from=2026-09-24&to=2026-12-07&type=c))
 
 @gekinci ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Agekinci+updated%3A2026-09-24..2026-12-07&type=Issues)) | @tropicrainforest ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Atropicrainforest+updated%3A2026-09-24..2026-12-07&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.1.4
 
