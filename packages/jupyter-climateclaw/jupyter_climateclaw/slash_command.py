@@ -34,7 +34,7 @@ class LoginSlashCommand(BaseChatHandler):
         )
         device_flow = DeviceFlow(config=auth_config, interactive=False, timeout=120)
         auth_identity = AuthIdentity(
-                    host=base_url, backend="oidc", grant=Grant.DEVICE_CODE, scopes=("openid",)
+                    host=f"{base_url}/api/freva-nextgen", backend="oidc", grant=Grant.DEVICE_CODE, scopes=("openid",)
                 )
         token_store_path = get_from_env(
             key="freva_token_file",
