@@ -2,6 +2,25 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.2.1
+
+([Full Changelog](https://github.com/freva-org/dkrz-jupyter-ai/compare/v0.2.0...2dfb8776b7b7a026ea4902b28ee31761c9173114))
+
+### Bugs fixed
+
+- hotfix: `/login` token not found by the chat [#13](https://github.com/freva-org/dkrz-jupyter-ai/pull/13) ([@tropicrainforest](https://github.com/tropicrainforest), [@felio92](https://github.com/felio92))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/freva-org/dkrz-jupyter-ai/graphs/contributors?from=2026-12-11&to=2026-12-18&type=c))
+
+@felio92 ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Afelio92+updated%3A2026-12-11..2026-12-18&type=Issues)) | @tropicrainforest ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Atropicrainforest+updated%3A2026-12-11..2026-12-18&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.2.0
 
 - Introduces UI field for user to configure base URL of `climateclaw` provider (defaults to `gems.dkrz.de`)
@@ -9,8 +28,6 @@
 - Reduce `models` for `climateclaw` provider to those typically available right now
 
 **Full Changelog**: https://github.com/freva-org/dkrz-jupyter-ai/compare/v0.1.5...v0.2.0
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.1.5
 
