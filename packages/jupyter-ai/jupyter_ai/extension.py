@@ -142,7 +142,7 @@ class AiExtension(ExtensionApp):
     )
 
     default_language_model = Unicode(
-        default_value="ClimateClaw:gpt-4.1",
+        default_value="ClimateClaw:deepseek-4.1-flash",
         allow_none=True,
         help="""
         Default language model to use, as string in the format
