@@ -2,6 +2,25 @@
 
 <!-- <START NEW CHANGELOG ENTRY> -->
 
+## 0.2.2
+
+([Full Changelog](https://github.com/freva-org/dkrz-jupyter-ai/compare/v0.2.1...fc2c23c3b7da05534df33d49e65fabc36940291e))
+
+### Bugs fixed
+
+- Make deepseek-4.1-flash the default and drop gpt-4.1 [#15](https://github.com/freva-org/dkrz-jupyter-ai/pull/15) ([@gekinci](https://github.com/gekinci), [@felio92](https://github.com/felio92))
+
+### Contributors to this release
+
+The following people contributed discussions, new ideas, code and documentation contributions, and review.
+See [our definition of contributors](https://github-activity.readthedocs.io/en/latest/use/#how-does-this-tool-define-contributions-in-the-reports).
+
+([GitHub contributors page for this release](https://github.com/freva-org/dkrz-jupyter-ai/graphs/contributors?from=2026-12-18&to=2026-12-22&type=c))
+
+@felio92 ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Afelio92+updated%3A2026-12-18..2026-12-22&type=Issues)) | @gekinci ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Agekinci+updated%3A2026-12-18..2026-12-22&type=Issues))
+
+<!-- <END NEW CHANGELOG ENTRY> -->
+
 ## 0.2.1
 
 ([Full Changelog](https://github.com/freva-org/dkrz-jupyter-ai/compare/v0.2.0...2dfb8776b7b7a026ea4902b28ee31761c9173114))
@@ -18,8 +37,6 @@ See [our definition of contributors](https://github-activity.readthedocs.io/en/l
 ([GitHub contributors page for this release](https://github.com/freva-org/dkrz-jupyter-ai/graphs/contributors?from=2026-12-11&to=2026-12-18&type=c))
 
 @felio92 ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Afelio92+updated%3A2026-12-11..2026-12-18&type=Issues)) | @tropicrainforest ([activity](https://github.com/search?q=repo%3Afreva-org%2Fdkrz-jupyter-ai+involves%3Atropicrainforest+updated%3A2026-12-11..2026-12-18&type=Issues))
-
-<!-- <END NEW CHANGELOG ENTRY> -->
 
 ## 0.2.0
 
