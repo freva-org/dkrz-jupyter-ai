@@ -82,7 +82,7 @@ For more specific instructions for each model provider, refer to [the model prov
     jlpm dev \
     --AiExtension.allowed_providers ClimateClaw \
     --AiExtension.allowed_providers X \
-    --AiExtension.default_language_model ClimateClaw:deepseek-4.1-flash \
+    --AiExtension.default_language_model ClimateClaw:deepseek-v4.1-flash \
     --AiExtension.model_parameters ClimateClaw='{"host":"https://gems.dkrz.de"}'
     ```
     **Note** : You can change the final parameter to point to any valid host where an instance of ClimateClaw is available. The first two arguments ensure that only ClimateClaw is available as a chat provider (second argument is related to [this](https://github.com/jupyterlab/jupyter-ai/issues/913) issue).
